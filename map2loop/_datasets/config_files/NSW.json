@@ -3,7 +3,7 @@
         "orientation_type": "dip direction",
         "dipdir_column": "azimuth",
         "dip_column": "dip",
-        "description_column": "DESCRIPTION",
+        "description_column": "codedescpt",
         "bedding_text": "bedding",
         "overturned_column": "deform",
         "overturned_text": "BEOI",
@@ -36,7 +36,7 @@
         "dipestimate_column": "faultdipan",
         "dipestimate_text": "Moderate,Listric,Steep,Vertical",
         "name_column": "name",
-        "objectid_column": "unique_id", 
+        "objectid_column": "unique_id"
     },
     "fold": {
         "structtype_column": "codedescpt",

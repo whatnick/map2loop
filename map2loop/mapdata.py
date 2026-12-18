@@ -455,6 +455,46 @@ class MapData:
         self.load_raster_map_data(Datatype.DTM)
 
     @beartype.beartype
+    def coerce_numeric_text_columns(self, datatype: Datatype):
+        """Convert configured dip / dip-direction columns served as text to numbers.
+
+        Some WFS sources type numeric orientation fields as strings (for example the
+        NSW structure points serve `dip` and `azimuth` as xsd:string), which fails the
+        numeric checks in `data_checks`. A column is converted only when every
+        non-empty value parses as a number, so genuinely textual columns (dip
+        estimates, cardinal dip directions) are left unchanged.
+        """
+        configs = {
+            Datatype.STRUCTURE: self.config.structure_config,
+            Datatype.FAULT: self.config.fault_config,
+        }
+        if datatype not in configs or self.raw_data[datatype] is None:
+            return
+        df = self.raw_data[datatype]
+        for key in ("dip_column", "dipdir_column"):
+            column = configs[datatype].get(key)
+            if not column or column not in df.columns or pandas.api.types.is_numeric_dtype(df[column]):
+                continue
+            values = df[column].astype("string").str.strip()
+            present = values.notna() & (values != "")
+            numbers = pandas.to_numeric(values.where(present), errors="coerce")
+            if present.any() and numbers[present].notna().all():
+                df[column] = numbers
+                logger.info(f"Datatype {datatype.name}: converted text column '{column}' to numeric")
+        if datatype == Datatype.STRUCTURE:
+            # An orientation without a dip or dip direction cannot be used, and
+            # data_checks rejects the whole table if any is missing: drop those rows.
+            cols = [c for c in (configs[datatype].get("dip_column"), configs[datatype].get("dipdir_column"))
+                    if c and c in df.columns]
+            missing = df[cols].isnull().any(axis=1) if cols else None
+            if missing is not None and missing.any():
+                logger.warning(
+                    f"Datatype STRUCTURE: dropped {int(missing.sum())} of {len(df)} rows "
+                    f"with no value in {cols}"
+                )
+                df = df.loc[~missing].copy()
+        self.raw_data[datatype] = df
+
     def load_map_data(self, datatype: Datatype):
         """
         Load map data from file, reproject and clip it and then check data is valid
@@ -476,6 +516,7 @@ class MapData:
                     map_filename = self.update_filename_with_bounding_box(map_filename)
                     map_filename = self.update_filename_with_projection(map_filename)
                     self.raw_data[datatype] = geopandas.read_file(map_filename)
+                    self.coerce_numeric_text_columns(datatype)
                     self.data_states[datatype] = Datastate.LOADED
                 except Exception:
                     logger.error(

@@ -41,6 +41,8 @@ include = ['map2loop', 'map2loop.*']
 [tool.setuptools.package-data]
 map2loop = [
     "dependencies.txt",
+    "_datasets/config_files/*.json",
+    "_datasets/clut_files/*.csv",
     "_datasets/geodata_files/hamersley/*"
 ]
 

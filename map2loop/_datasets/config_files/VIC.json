@@ -3,7 +3,7 @@
         "orientation_type": "dip direction",
         "dipdir_column": "azimuth",
         "dip_column": "inclinatn",
-        "description_column": "DESCRIPTION",
+        "description_column": "sub_type",
         "bedding_text": "bed",
         "overturned_column": "no_col",
         "overturned_text": "blah",
