@@ -3,7 +3,7 @@
         "orientation_type": "dip direction",
         "dipdir_column": "azimuth",
         "dip_column": "dip_plunge",
-        "description_column": "DESCRIPTION",
+        "description_column": "structure",
         "bedding_text": "BEDDING",
         "overturned_column": "facing",
         "overturned_text": "DOWN",
