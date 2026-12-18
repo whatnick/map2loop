@@ -36,7 +36,7 @@
         "dipestimate_column": "faultdipan",
         "dipestimate_text": "Moderate,Listric,Steep,Vertical",
         "name_column": "name",
-        "objectid_column": "unique_id", 
+        "objectid_column": "unique_id"
     },
     "fold": {
         "structtype_column": "codedescpt",

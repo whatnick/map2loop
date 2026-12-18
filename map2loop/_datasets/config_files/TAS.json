@@ -1,23 +1,23 @@
 {
     "structure": {
         "orientation_type": "dip direction",
-        "dipdir_column": "AZIMUTH",
-        "dip_column": "DIP",
+        "dipdir_column": "azimuth",
+        "dip_column": "dip",
         "description_column": "DESCRIPTION",
         "bedding_text": "bedding",
-        "overturned_column": "DESCRIPT",
+        "overturned_column": "descript",
         "overturned_text": "overturned",
         "objectid_column": "No_col",
-        "desciption_column": "DESCRIPT"
+        "desciption_column": "descript"
     },
     "geology": {
-        "unitname_column": "SYMBOL",
-        "alt_unitname_column": "SYMBOL",
-        "group_column": "SUPERGROUP",
-        "supergroup_column": "GRP",
-        "description_column": "DESCRIPT",
-        "minage_column": "MINAGE",
-        "maxage_column": "MAXAGE",
+        "unitname_column": "symbol",
+        "alt_unitname_column": "symbol",
+        "group_column": "supergroup",
+        "supergroup_column": "grp",
+        "description_column": "descript",
+        "minage_column": "minage",
+        "maxage_column": "maxage",
         "rocktype_column": "No_col",
         "alt_rocktype_column": "No_col",
         "sill_text": "sill",
@@ -27,7 +27,7 @@
         "ignore_lithology_codes": ["cover"]
     },
     "fault": {
-        "structtype_column": "TYPE",
+        "structtype_column": "type",
         "fault_text": "ault",
         "dip_null_value": "0",
         "dipdir_flag": "num",
@@ -40,9 +40,9 @@
         "objectid_column": "No_col"
     },
     "fold": {
-        "structtype_column": "TYPE",
+        "structtype_column": "type",
         "fold_text": "form",
-        "description_column": "TYPE",
+        "description_column": "type",
         "synform_text": "syn",
         "foldname_column": "NAME",
         "objectid_column": "No_col"
